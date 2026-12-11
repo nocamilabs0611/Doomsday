@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+  --color-void: #030604;
+  --color-doom: #14b85a;
+  --color-doom-dark: #0a5c2b;
+  --color-steel: #cbd5e1;
+  --color-offwhite: #f0f2f0;
+}
+
+:root {
+  --void: #030604;
+  --doom: #14b85a;
+  --doom-dark: #0a5c2b;
+  --doom-glow: rgba(20, 184, 90, 0.4);
+  --steel: #cbd5e1;
+  --white: #f0f2f0;
+}
+
+html {
+  background-color: var(--void);
+  color: var(--white);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--void);
+  color: var(--white);
+  font-family: "Georgia", serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #14b85a;
+  color: #030604;
+}
+
+::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #14b85a;
+}
+
+@keyframes grainShift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-2%, 2%);
+  }
+  40% {
+    transform: translate(2%, -2%);
+  }
+  60% {
+    transform: translate(-1%, -1%);
+  }
+  80% {
+    transform: translate(1%, 2%);
+  }
+}
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  animation: grainShift 0.5s steps(2) infinite;
+}
+
+.hex-bg {
+  background-image:
+    linear-gradient(to right, rgba(20, 184, 90, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 184, 90, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.doom-gradient {
+  background-image: linear-gradient(135deg, #4ade80 0%, #14b85a 50%, #a7f3d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(20, 184, 90, 0.25) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes tickerLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: tickerLeft 18s linear infinite;
+}
+
+.villain-scroll,
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.villain-scroll::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
